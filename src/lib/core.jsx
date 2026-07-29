@@ -21,7 +21,15 @@ import {jsPDF} from 'jspdf';
 })();
 
 /* ── SUPABASE ── */
-export const sb=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY);
+export const sb=createClient(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY,{
+  auth:{
+    persistSession:true,       // keep the session in storage across tab/browser closes
+    autoRefreshToken:true,     // silently refresh the access token before it expires
+    detectSessionInUrl:true,
+    storage:window.localStorage,   // explicit: survives tab close (sessionStorage would not)
+    storageKey:'momentsbooth-auth',
+  },
+});
 
 /* ── AUTH ── */
 export async function authGetSession(){const{data}=await sb.auth.getSession();return data?.session||null;}
